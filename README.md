@@ -53,7 +53,7 @@ The threshold was picked on the same 177 images used for validation, so these fi
 
 ## Approach
 
-- **Data:** 886 labelled solar panel images in 6 classes (provided through my course). 709 images for training, 177 for validation. Classes are imbalanced (Physical-Damage is the smallest), so class weights were used in training.
+- **Data:** 886 labelled solar panel images in 6 classes . 709 images for training, 177 for validation. Classes are imbalanced (Physical-Damage is the smallest), so class weights were used in training.
 - **Model:** EfficientNetB0 pretrained on ImageNet with a **frozen backbone** (transfer learning), plus random flip / rotation / zoom augmentation, global average pooling, dropout (0.2), a 512-unit dense layer and a 6-way softmax.
 - **Tuning:** Keras Tuner random search (5 trials) over augmentation strength, dropout, dense units and learning rate. Final training used early stopping on validation accuracy.
 - **Models compared:** custom CNNs trained from scratch, MobileNetV2 and EfficientNetB0 (transfer learning); see the table below.
