@@ -56,7 +56,20 @@ The threshold was picked on the same 177 images used for validation, so these fi
 - **Data:** 886 labelled solar panel images in 6 classes (provided through my course). 709 images for training, 177 for validation. Classes are imbalanced (Physical-Damage is the smallest), so class weights were used in training.
 - **Model:** EfficientNetB0 pretrained on ImageNet with a **frozen backbone** (transfer learning), plus random flip / rotation / zoom augmentation, global average pooling, dropout (0.2), a 512-unit dense layer and a 6-way softmax.
 - **Tuning:** Keras Tuner random search (5 trials) over augmentation strength, dropout, dense units and learning rate. Final training used early stopping on validation accuracy.
-- **Baselines compared:** a custom CNN trained from scratch (~24% validation accuracy) and MobileNetV2 (~73%), versus EfficientNetB0 at ~81%.
+- - **Models compared:** custom CNNs trained from scratch, MobileNetV2 and EfficientNetB0 (transfer learning); see the table below.
+
+## Models tried
+
+| Model | Best val. accuracy during training | Notes |
+|---|---|---|
+| Custom CNN (3 conv layers) | 64% | Train accuracy 99.9%: heavy overfitting |
+| Custom CNN + BatchNorm + Dropout | 30% | Added regularization did not help |
+| Deeper CNN (extra conv blocks) | 24% | Failed to train |
+| MobileNetV2 (frozen backbone) | 77% | Last epoch 73% |
+| EfficientNetB0 (frozen backbone) | 84% | Last epoch 80% |
+| EfficientNetB0 + augmentation + Keras Tuner | 83.6% | Retrained and verified on the reloaded model: **81.4%** |
+
+Numbers are best-epoch validation accuracy on 177 images, so they are optimistic. Transfer learning clearly beat training from scratch on this small dataset. The deployed model's figure (81.4%) is the one measured end to end.
 
 ## A bug I found along the way
 
