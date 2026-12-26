@@ -2,7 +2,7 @@
 
 A deep-learning web app that looks at a photo of a solar panel and classifies its condition into one of six categories, so dirty or damaged panels can be flagged for cleaning or inspection.
 
-**[Live demo](ADD-LINK-AFTER-DEPLOYING)** · Built with TensorFlow/Keras, EfficientNetB0 and Streamlit
+**[Live demo](https://solar-panel-defect-classifierbyks.streamlit.app/)** · Built with TensorFlow/Keras, EfficientNetB0 and Streamlit
 
 ![App screenshot](screenshots/app_result.png)
 
